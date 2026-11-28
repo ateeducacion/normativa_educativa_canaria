@@ -53,6 +53,7 @@ jobs:
           cp llms-full.txt _site/llms-full.txt
           cp skills/experto-normativa-educativa-canaria/SKILL.md _site/SKILL.md
           cp skills/experto-normativa-educativa-canaria/SKILL.md _site/skill.md
+          (cd skills && zip -qr ../_site/skill.zip experto-normativa-educativa-canaria)
 
       - name: Verificar artefacto público
         run: |
@@ -66,6 +67,9 @@ jobs:
           test -f _site/llms-full.txt
           test -f _site/SKILL.md
           test -f _site/skill.md
+          test -f _site/skill.zip
+          test -f _site/desarrolladores/index.html
+          test -f _site/como-funciona/index.html
           test -f _site/index.html
           test -f _site/06_indices/curriculos.yaml
           test -f _site/06_indices/textos-oficiales.yaml

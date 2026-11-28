@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Para desarrolladores · Normativa educativa de Canarias</title>
+    <meta name="description" content="Cómo usar el corpus de normativa educativa de Canarias con IA y en sus aplicaciones: llms.txt, la skill experta, la estructura del repositorio, el YAML, los índices y los datos abiertos.">
+    <link rel="canonical" href="https://ateeducacion.github.io/normativa_educativa_canaria/desarrolladores/">
+    <meta property="og:title" content="Para desarrolladores · Normativa educativa de Canarias">
+    <meta property="og:description" content="Cómo usar el corpus de normativa educativa de Canarias con IA y en sus aplicaciones: llms.txt, la skill experta, la estructura del repositorio, el YAML, los índices y los datos abiertos.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ateeducacion.github.io/normativa_educativa_canaria/desarrolladores/">
+    <meta property="og:image" content="https://ateeducacion.github.io/normativa_educativa_canaria/assets/img/og-image.jpg">
+    <link rel="icon" type="image/png" href="../assets/img/ate-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link href="../assets/css/site.css" rel="stylesheet">
+    <script src="../assets/js/theme.js"></script>
+    <script src="../assets/js/site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="../">
+          <img src="../assets/img/ate-logo.png" alt="Área de Tecnología Educativa" width="545" height="563">
+          <span>Normativa educativa de Canarias</span>
+        </a>
+        <nav class="main-nav" aria-label="Principal">
+          <a href="../como-funciona/">Cómo funciona</a>
+          <a href="../desarrolladores/" aria-current="page">Para desarrolladores</a>
+        </nav>
+        <div class="header-actions">
+          <button class="icon-btn" type="button" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar entre modo claro y oscuro"><svg class="theme-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="theme-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button>
+          <a class="gh-chip" href="https://github.com/ateeducacion/normativa_educativa_canaria"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a>
+        </div>
+      </div>
+    </header>
+    <main id="contenido">
+      <section class="band">
+        <div class="wrap section section-tight stack">
+          <a class="back" href="../"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Volver</a>
+          <div class="lede">
+            <h1>Para desarrolladores</h1>
+            <p>Todo el corpus se publica como archivos estáticos, pensados tanto para asistentes y agentes de IA como para su propia aplicación. Puede leerlos sin clave ni registro.</p>
+          </div>
+          <p class="meta-line">Licencia de los datos: CC0 1.0 · <a href="https://github.com/ateeducacion/normativa_educativa_canaria">Repositorio en GitHub</a></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="ia-titulo">
+        <div class="wrap section stack">
+          <div class="section-head">
+            <h2 id="ia-titulo">Usar con IA</h2>
+            <p>Hay dos formas. La rápida: dé a su asistente la dirección de <a href="../llms.txt"><code>llms.txt</code></a>, el mapa del corpus, como hace el texto para pegar de la portada. La completa: instale la skill experta (<a href="../SKILL.md"><code>SKILL.md</code></a>), que enseña al asistente a citar siempre la norma exacta y a separar el texto literal de la interpretación. Elija su herramienta:</p>
+          </div>
+        <div class="stack" data-tabs>
+          <div class="tabs" role="tablist" aria-label="Cómo instalar la skill">
+            <button class="tab" type="button" role="tab" id="tab-gh" aria-controls="panel-gh" aria-selected="true">GitHub CLI</button>
+            <button class="tab" type="button" role="tab" id="tab-npx" aria-controls="panel-npx" aria-selected="false">npx skills</button>
+            <button class="tab" type="button" role="tab" id="tab-claude-code" aria-controls="panel-claude-code" aria-selected="false">Claude Code</button>
+            <button class="tab" type="button" role="tab" id="tab-codex" aria-controls="panel-codex" aria-selected="false">Codex</button>
+            <button class="tab" type="button" role="tab" id="tab-claude-ai" aria-controls="panel-claude-ai" aria-selected="false">Claude.ai y Desktop</button>
+            <button class="tab" type="button" role="tab" id="tab-otros" aria-controls="panel-otros" aria-selected="false">ChatGPT, Gemini…</button>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-gh" aria-labelledby="tab-gh" data-label="GitHub CLI">
+            <p>Si tiene instalada la CLI de GitHub, este comando descarga la skill y la deja lista en su agente.</p>
+            <div class="terminal">
+              <div class="terminal-bar compact">
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-name">terminal · gh</span>
+                <button class="copy-term" type="button" data-copy="" data-copy-target="cmd-gh"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span data-label>Copiar</span></button>
+              </div>
+              <pre class="terminal-body" id="cmd-gh"><span class="sh">gh skill install ateeducacion/normativa_educativa_canaria skills/experto-normativa-educativa-canaria</span></pre>
+            </div>
+            <p class="note">Requiere la CLI de GitHub (<code>gh</code>) con el comando <code>skill</code>.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-npx" aria-labelledby="tab-npx" data-label="npx skills" hidden>
+            <p>Con Node.js. El instalador le pregunta en qué agentes dejarla: Claude Code, Codex, Cursor, GitHub Copilot y otros compatibles con Agent Skills.</p>
+            <div class="terminal">
+              <div class="terminal-bar compact">
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-name">terminal · node</span>
+                <button class="copy-term" type="button" data-copy="" data-copy-target="cmd-npx"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span data-label>Copiar</span></button>
+              </div>
+              <pre class="terminal-body" id="cmd-npx"><span class="sh">npx skills add ateeducacion/normativa_educativa_canaria --skill experto-normativa-educativa-canaria -g</span></pre>
+            </div>
+            <p class="note">Necesita Node.js 22.20 o posterior. Sin <code>-g</code>, la skill se instala solo en el proyecto actual.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-claude-code" aria-labelledby="tab-claude-code" data-label="Claude Code" hidden>
+            <p>Sin herramientas extra: copia el archivo en la carpeta de skills de su usuario y queda disponible en todos sus proyectos.</p>
+            <div class="terminal">
+              <div class="terminal-bar compact">
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-name">terminal · ~/.claude/skills</span>
+                <button class="copy-term" type="button" data-copy="" data-copy-target="cmd-cc"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span data-label>Copiar</span></button>
+              </div>
+              <pre class="terminal-body" id="cmd-cc"><span class="sh">mkdir -p ~/.claude/skills/experto-normativa-educativa-canaria</span>
+<span class="sh">curl -fsSL https://ateeducacion.github.io/normativa_educativa_canaria/SKILL.md -o ~/.claude/skills/experto-normativa-educativa-canaria/SKILL.md</span></pre>
+            </div>
+            <p class="note">Para un solo proyecto, cambie <code>~/.claude</code> por <code>.claude</code> dentro del proyecto.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-codex" aria-labelledby="tab-codex" data-label="Codex" hidden>
+            <p>Codex busca las skills de su usuario en <code>~/.agents/skills</code>.</p>
+            <div class="terminal">
+              <div class="terminal-bar compact">
+                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                <span class="terminal-name">terminal · ~/.agents/skills</span>
+                <button class="copy-term" type="button" data-copy="" data-copy-target="cmd-codex"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg><span data-label>Copiar</span></button>
+              </div>
+              <pre class="terminal-body" id="cmd-codex"><span class="sh">mkdir -p ~/.agents/skills/experto-normativa-educativa-canaria</span>
+<span class="sh">curl -fsSL https://ateeducacion.github.io/normativa_educativa_canaria/SKILL.md -o ~/.agents/skills/experto-normativa-educativa-canaria/SKILL.md</span></pre>
+            </div>
+            <p class="note">Para un solo proyecto, use la carpeta <code>.agents/skills</code> en la raíz del proyecto.</p>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-claude-ai" aria-labelledby="tab-claude-ai" data-label="Claude.ai y Desktop" hidden>
+            <p>En la aplicación de Claude la skill se sube como archivo ZIP.</p>
+            <ol>
+              <li>Descargue el archivo ZIP de la skill.</li>
+              <li>En Claude, abra los ajustes y busque la sección de skills.</li>
+              <li>Suba el archivo y active la skill.</li>
+            </ol>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://ateeducacion.github.io/normativa_educativa_canaria/skill.zip" download><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Descargar skill (.zip)</a>
+              <button class="btn btn-secondary" type="button" data-copy="https://ateeducacion.github.io/normativa_educativa_canaria/skill.zip" data-copied="Enlace copiado"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1 1"></path><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1-1"></path></svg><span data-label>Copiar enlace</span></button>
+            </div>
+          </div>
+          <div class="tab-panel" role="tabpanel" id="panel-otros" aria-labelledby="tab-otros" data-label="ChatGPT, Gemini…" hidden>
+            <p>Los asistentes sin skills pueden usar el mismo texto como instrucciones.</p>
+            <ol>
+              <li>Abra <code>SKILL.md</code> y copie su contenido.</li>
+              <li>Péguelo en las instrucciones de un proyecto, un GPT personalizado o un Gem.</li>
+              <li>Haga sus preguntas dentro de ese proyecto.</li>
+            </ol>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://ateeducacion.github.io/normativa_educativa_canaria/SKILL.md"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>Ver SKILL.md</a>
+              <button class="btn btn-secondary" type="button" data-copy="https://ateeducacion.github.io/normativa_educativa_canaria/SKILL.md" data-copied="Enlace copiado"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1 1"></path><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1-1"></path></svg><span data-label>Copiar enlace</span></button>
+            </div>
+            <p class="note">Si no quiere configurar nada, use el texto para pegar de la portada.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section class="band band-top" aria-labelledby="archivos-titulo">
+        <div class="wrap section stack">
+          <div class="section-head">
+            <h2 id="archivos-titulo">Archivos</h2>
+            <p>Todas las rutas cuelgan de <code>https://ateeducacion.github.io/normativa_educativa_canaria/</code>.</p>
+          </div>
+          <div class="table-box">
+            <table>
+              <thead><tr><th scope="col">Archivo</th><th scope="col">Qué contiene</th><th scope="col">Cuándo usarlo</th></tr></thead>
+              <tbody>
+                <tr><td><a href="../llms.txt"><code>llms.txt</code></a></td><td>Mapa breve del corpus con enlaces a cada sección.</td><td>Punto de partida para cualquier asistente.</td></tr>
+                <tr><td><a href="../llms-full.txt"><code>llms-full.txt</code></a></td><td>Mapa ampliado con reglas de uso y modelo de datos.</td><td>Cuando el asistente necesita más contexto.</td></tr>
+                <tr><td><a href="../SKILL.md"><code>SKILL.md</code></a></td><td>Instrucciones de la skill experta.</td><td>Uso frecuente desde el mismo asistente.</td></tr>
+                <tr><td><a href="../datos/legislacion.jsonld"><code>datos/legislacion.jsonld</code></a></td><td>Las normas con su estado de vigencia.</td><td>Buscar o filtrar normas en una aplicación.</td></tr>
+                <tr><td><a href="../datos/curriculos.jsonld"><code>datos/curriculos.jsonld</code></a></td><td>Los currículos por etapa y materia.</td><td>Consultas curriculares.</td></tr>
+                <tr><td><a href="../datos/fuentes.jsonld"><code>datos/fuentes.jsonld</code></a></td><td>Las fuentes oficiales con URL y fecha de consulta.</td><td>Enlazar a la fuente oficial.</td></tr>
+                <tr><td><a href="../datos/catalogo.jsonld"><code>datos/catalogo.jsonld</code></a></td><td>Catálogo que agrupa los conjuntos anteriores.</td><td>Descubrir el corpus de forma automática.</td></tr>
+                <tr><td><a href="../datos/inventario.json"><code>datos/inventario.json</code></a></td><td>Recuentos por tipo, etapa y estado.</td><td>Paneles y comprobaciones.</td></tr>
+                <tr><td><code>datos/akoma-ntoso/</code></td><td>Artículos en Akoma Ntoso (XML), uno por archivo.</td><td>Intercambio con sistemas jurídicos.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="estructura-titulo">
+        <div class="wrap section prose">
+          <h2 id="estructura-titulo">Estructura del repositorio</h2>
+          <p>Cada entidad es un archivo con un identificador estable. Las carpetas se publican con la misma ruta, así que <code>02_normativa/…</code> en el repositorio es <code>https://ateeducacion.github.io/normativa_educativa_canaria/02_normativa/…</code> en la web.</p>
+          <div class="table-box">
+            <table>
+              <thead><tr><th scope="col">Carpeta</th><th scope="col">Contenido</th><th scope="col">Identificador</th></tr></thead>
+              <tbody>
+                <tr><td><code>01_fuentes/</code></td><td>Fichas de las fuentes oficiales: BOE, BOC y portales.</td><td><code>FTE-001</code></td></tr>
+                <tr><td><code>02_normativa/</code></td><td>Una ficha por norma, con su estado de vigencia.</td><td><code>NOR-001</code></td></tr>
+                <tr><td><code>03_curriculos/</code></td><td>Fichas curriculares por etapa y materia.</td><td><code>CUR-001</code></td></tr>
+                <tr><td><code>05_relaciones/</code></td><td>Relaciones entre normas y currículos: desarrolla, modifica, deroga…</td><td><code>REL-001</code></td></tr>
+                <tr><td><code>06_indices/</code></td><td>Índices YAML, uno por tipo de entidad, en forma de mapa por ID.</td><td>—</td></tr>
+                <tr><td><code>07_corpus_ia/</code></td><td>Resúmenes, fragmentos (chunks) y copias locales de textos oficiales.</td><td><code>CHUNK-00001</code></td></tr>
+                <tr><td><code>schemas/</code></td><td>Esquemas de validación de cada tipo de ficha.</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Fichas en Markdown y YAML</h2>
+          <p>Las fichas son Markdown con un bloque de metadatos YAML al principio. Los campos de cada tipo están en <a href="https://github.com/ateeducacion/normativa_educativa_canaria/tree/main/schemas"><code>schemas/</code></a> y se explican en <a href="https://github.com/ateeducacion/normativa_educativa_canaria/tree/main/docs/esquema-datos">esquema-datos</a>. Toda ficha lleva la URL oficial y la fecha de consulta.</p>
+
+          <h2>Uso en recuperación (RAG)</h2>
+          <p>Para indexar el corpus en un sistema de recuperación, la unidad más cómoda son los fragmentos de <code>07_corpus_ia/chunks/</code>. Cada uno es un YAML corto con el texto y, en sus metadatos, la norma de origen, el estado de vigencia, la URL oficial y la fecha de consulta. Así la respuesta puede citar siempre la fuente.</p>
+          <p>Si necesita el texto literal, las copias locales están en <code>07_corpus_ia/textos-completos/</code>, y el índice <code>06_indices/textos-oficiales.yaml</code> indica de qué norma es cada una.</p>
+
+          <h2>Antes de empezar</h2>
+          <ul>
+            <li>Los resúmenes no sustituyen la fuente oficial. Muestre siempre el enlace al BOE o al BOC.</li>
+            <li>Los identificadores son estables y no se reutilizan. Puede guardarlos.</li>
+            <li>Las normas derogadas no se borran: se marcan. Filtre por el estado de vigencia.</li>
+            <li>Las interpretaciones y las hipótesis van marcadas como <code>[INTERPRETACIÓN]</code> y <code>[HIPÓTESIS]</code>, y lo pendiente como <code>[PENDIENTE]</code>.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-brand">
+          <span class="foot-logo"><img src="../assets/img/ate-logo.png" alt="" width="545" height="563"></span>
+          <p>Un proyecto del <strong>Área de Tecnología Educativa</strong><br><span>Consejería de Educación del Gobierno de Canarias</span></p>
+        </div>
+        <nav class="foot-nav" aria-label="Proyecto">
+          <a class="foot-strong" href="https://github.com/ateeducacion/normativa_educativa_canaria"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"></path></svg>Código fuente</a>
+          <a href="https://github.com/ateeducacion/normativa_educativa_canaria/blob/main/LICENSE">Licencias</a>
+        </nav>
+        <div class="foot-sub">
+          <p class="foot-family">Otros proyectos: <a href="https://ateeducacion.github.io/distancias_centros_educativos_canarias/">Distancias entre centros</a> · <a href="https://ateeducacion.github.io/listado-centros-educativos-canarias/">Listado de centros educativos</a></p>
+          <p class="foot-credits">Resume normas del BOE y el BOC. No sustituye la fuente oficial.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

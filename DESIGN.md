@@ -76,22 +76,23 @@ Los identificadores internos como `NOR-001`, `CUR-001` o `REL-001` deben ser vis
 
 ### 5.1 Paleta base
 
-La identidad actual del portal se mantiene como punto de partida.
+El portal comparte lenguaje visual con las webs de [distancias entre centros](https://ateeducacion.github.io/distancias_centros_educativos_canarias/) y del [listado de centros educativos](https://ateeducacion.github.io/listado-centros-educativos-canarias/) ([DEC-0013](09_decisiones-editoriales/adr/DEC-0013-lenguaje-visual-comun-con-las-webs-de-centros.md)). Los tokens viven en `docs/assets/css/site.css`.
 
-| Token | Valor de referencia | Uso |
-| --- | --- | --- |
-| `--color-surface` | `#FFFFFF` | Fondo principal |
-| `--color-surface-muted` | `#F5F7FA` | Fondos secundarios |
-| `--color-text` | `#0E1A2E` | Texto principal |
-| `--color-text-secondary` | `#2C3A52` | Texto secundario |
-| `--color-text-muted` | `#6B7791` | Metadatos y ayudas |
-| `--color-primary` | `#0072CE` | Azul institucional y acciones principales |
-| `--color-accent` | `#F0AB00` | Acentos, avisos y referencia a Canarias |
-| `--color-border` | `#DCE1E8` | Separadores y bordes |
-| `--color-code-surface` | `#0E1A2E` | Bloques técnicos |
-| `--color-code-text` | `#F2F5FA` | Texto en bloques técnicos |
+| Token | Claro | Oscuro | Uso |
+| --- | --- | --- | --- |
+| `--surface` | `#FFFFFF` | `#0B1220` | Fondo principal |
+| `--soft` | `#F4F6F8` | `#111A27` | Bandas y fondos secundarios |
+| `--ink` | `#17202C` | `#E8EDF5` | Texto principal |
+| `--ink-2` | `#2F3A48` | `#C9D1DC` | Texto de lectura secundario |
+| `--muted` | `#4F5B6B` | `#A7B1C0` | Metadatos y ayudas |
+| `--line` / `--line-strong` | `#D5DBE3` / `#AEB8C5` | `#2C3A4E` / `#4A5A70` | Separadores / bordes de controles |
+| `--accent` | `#005EA8` | `#5AA7EA` | Enlaces y acción principal |
+| `--focus` | `#F2B705` | `#F2B705` | Contorno de foco de 3 px |
+| `--warn-bg` / `--warn-line` | `#FFF8E1` / `#C99A00` | `#2A2410` / `#A88410` | Aviso de fuente oficial |
+| `--term-*` | — | — | Ventana de consola del prompt y de los comandos |
+| `--footer-bg` | `#17202C` | `#060B14` | Pie común a las tres webs |
 
-Los valores pueden ajustarse tras una auditoría de contraste. Los componentes deben consumir tokens semánticos y no colores hexadecimales dispersos.
+Hay modo claro y oscuro: sigue `prefers-color-scheme` y el botón de la cabecera lo fija con `data-theme` en `:root` (`assets/js/theme.js`). Los componentes consumen tokens, no hexadecimales sueltos. Los únicos colores fijos son los de marca de cada asistente de IA en sus iconos.
 
 ### 5.2 Colores de estado
 
@@ -110,7 +111,7 @@ Cada estado debe incluir una etiqueta textual completa.
 La jerarquía recomendada es:
 
 - **Sans serif:** navegación, cuerpo, formularios, tablas y botones.
-- **Serif:** títulos editoriales de alto nivel, si se mantiene la identidad actual.
+- **Serif:** no se usa. Se retiró Fraunces para alinear el portal con las otras webs ([DEC-0013](09_decisiones-editoriales/adr/DEC-0013-lenguaje-visual-comun-con-las-webs-de-centros.md)).
 - **Monoespaciada:** IDs, rutas, fragmentos YAML, prompts y datos técnicos.
 
 La carga de fuentes externas no debe impedir la lectura. Siempre se deben definir alternativas del sistema.
@@ -149,9 +150,8 @@ No introducir valores arbitrarios cuando exista un token equivalente.
 
 ### 5.5 Bordes, radios y sombras
 
-- Radio pequeño: `4px`, para etiquetas y controles compactos.
-- Radio medio: `8px`, para botones, avisos y bloques técnicos.
-- Radio grande: `12px`, para tarjetas principales.
+- Radio de `6px` para botones, avisos, tarjetas y campos; `10px` para la ventana de consola.
+- Pastillas (`999px`) para los asistentes de IA y las pestañas. La pestaña seleccionada va rellena de tinta.
 - Las sombras deben ser discretas y no sustituir a un borde visible.
 - Los elementos interactivos deben conservar un contorno de foco claro.
 
@@ -323,14 +323,14 @@ Los mensajes deben explicar la siguiente acción disponible.
 
 ### 6.14 Pie de página
 
-Debe incluir:
+Es idéntico en las tres webs del Área (distancias, listado y normativa). Dos filas sobre `--footer-bg`:
 
-- propósito del corpus;
-- advertencia sobre fuentes oficiales;
-- enlace al repositorio;
-- metodología;
-- recursos para IA;
-- información de mantenimiento o fecha de actualización cuando aporte valor.
+- Fila 1: el logo de ATE sobre pastilla blanca y «Un proyecto del **Área de Tecnología Educativa** / Consejería de Educación del Gobierno de Canarias». A la derecha, «Código fuente» con el icono de GitHub y «Licencias».
+- Fila 2, separada por un borde: «Otros proyectos:» con las otras dos webs y, a la derecha, los créditos propios. En este portal, el aviso de que el contenido no sustituye la fuente oficial.
+
+### 6.15 Cabecera y navegación comunes
+
+Cabecera igual en las tres webs: logo de ATE y nombre, «Cómo funciona», «Para desarrolladores», botón de tema y enlace a GitHub. Las páginas secundarias no repiten «Inicio» en el menú: empiezan con un enlace «← Volver».
 
 ## 7. Plantillas de página
 

@@ -53,9 +53,12 @@ Las reglas que más se incumplen:
 - §12.5 — consumir las propiedades personalizadas de `:root`, no hexadecimales sueltos.
 - §13 — conservar el contenido y **las URLs públicas** salvo requisito explícito.
 
-**2. Aplicar el cambio.** Reutiliza los tokens (`--ink`, `--accent`, `--accent-2`, `--rule`)
-y los componentes ya definidos (`.btn`, `.terminal`, `.ai-btn`, `.example`, `.toast`) antes de
+**2. Aplicar el cambio.** Reutiliza los tokens de `docs/assets/css/site.css` (`--ink`, `--muted`, `--accent`, `--line`)
+y los componentes ya definidos (`.btn`, `.terminal`, `.ai-btn`, `.example`, `.tab`, `.site-footer`) antes de
 crear otros nuevos.
+La cabecera y el pie se repiten en `docs/index.html`, `docs/como-funciona/` y `docs/desarrolladores/`, y son
+los mismos que en las webs de distancias y del listado de centros (DESIGN.md §6.14 y §6.15): un cambio en
+ellos se hace en las tres páginas y se avisa a esas dos webs.
 
 **3. Verificar en navegador.** No basta con que el HTML parezca correcto:
 
