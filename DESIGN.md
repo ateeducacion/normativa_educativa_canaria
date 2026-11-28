@@ -325,12 +325,12 @@ Los mensajes deben explicar la siguiente acción disponible.
 
 Es idéntico en las tres webs del Área (distancias, listado y normativa). Dos filas sobre `--footer-bg`:
 
-- Fila 1: el logo de ATE sobre pastilla blanca y «Un proyecto del **Área de Tecnología Educativa** / Consejería de Educación del Gobierno de Canarias». A la derecha, «Código fuente» con el icono de GitHub y «Licencias».
+- Fila 1: el logo de ATE sobre pastilla blanca y «Un proyecto del **Área de Tecnología Educativa** / Consejería de Educación del Gobierno de Canarias». A la derecha, «Código fuente» con el icono de GitHub y el nombre de la licencia del repositorio («Licencia CC0 1.0»), enlazado a su `LICENSE`.
 - Fila 2, separada por un borde: «Otros proyectos:» con las otras dos webs y, a la derecha, los créditos propios. En este portal, el aviso de que el contenido no sustituye la fuente oficial.
 
 ### 6.15 Cabecera y navegación comunes
 
-Cabecera igual en las tres webs: logo de ATE y nombre, «Cómo funciona», «Para desarrolladores», botón de tema y enlace a GitHub. Las páginas secundarias no repiten «Inicio» en el menú: empiezan con un enlace «← Volver».
+Cabecera igual en las tres webs: logo de ATE y nombre, «Cómo funciona», «Para desarrolladores», botón de tema y botón de GitHub solo con el icono, con `aria-label` «Código fuente en GitHub». Los dos botones miden 44 × 44 px. Las páginas secundarias no repiten «Inicio» en el menú: empiezan con un enlace «← Volver».
 
 ## 7. Plantillas de página
 

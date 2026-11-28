@@ -83,22 +83,67 @@
     // El texto se copia siempre: si el asistente ignora el parámetro de la
     // URL, basta con pegarlo. La ventana se abre dentro del clic para que el
     // bloqueador de ventanas emergentes no la cancele.
-    document.querySelectorAll(".ai-btn").forEach(function (btn) {
+    document.querySelectorAll(".ai-btn[data-launch]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var name = btn.getAttribute("data-name") || "el asistente";
         var text = promptText();
-        var launch = btn.getAttribute("data-launch");
-        var manual = btn.getAttribute("data-manual-launch");
         copyText(text);
-        if (launch) {
-          window.open(launch + encodeURIComponent(text), "_blank", "noopener");
-          if (aiMsg) aiMsg.textContent = "Abriendo " + name + " con su pregunta. El texto también está copiado.";
-        } else if (manual) {
-          window.open(manual, "_blank", "noopener");
-          if (aiMsg) aiMsg.textContent = "Texto copiado. " + name + " no recibe el texto por la dirección: péguelo con Ctrl+V o Cmd+V.";
-        }
+        window.open(btn.getAttribute("data-launch") + encodeURIComponent(text), "_blank", "noopener");
+        if (aiMsg) aiMsg.textContent = "Abriendo " + name + " con su pregunta. El texto también está copiado.";
       });
     });
+
+    // Asistentes que no reciben el texto por la URL (hoy Copilot y Kimi).
+    // Un mensaje discreto no basta: hay que avisar de que toca pegarlo antes
+    // de abrir la pestaña. showModal() atrapa el foco y se cierra con Escape.
+    var dialog = document.getElementById("manual-ai-dialog");
+    var dialogText = document.getElementById("manual-ai-text");
+    var dialogOpen = document.getElementById("manual-ai-open");
+    var pendingUrl = "";
+    var pendingName = "";
+
+    document.querySelectorAll(".ai-btn[data-manual-launch]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pendingName = btn.getAttribute("data-name") || "el asistente";
+        pendingUrl = btn.getAttribute("data-manual-launch");
+        copyText(promptText());
+        if (!dialog || typeof dialog.showModal !== "function") {
+          // Sin <dialog>: se abre directamente y se avisa en la línea de estado.
+          window.open(pendingUrl, "_blank", "noopener");
+          if (aiMsg) aiMsg.textContent = "Texto copiado. Péguelo en " + pendingName + " con Ctrl+V o Cmd+V.";
+          return;
+        }
+        dialogText.textContent =
+          pendingName + " no permite recibir el texto por la dirección web. Ya lo hemos copiado: abra " +
+          pendingName + " y péguelo en el chat con Ctrl+V (Cmd+V en Mac).";
+        dialogOpen.textContent = "Abrir " + pendingName;
+        dialog.showModal();
+      });
+    });
+
+    if (dialog && dialogOpen) {
+      dialog.addEventListener("close", function () {
+        pendingUrl = "";
+        pendingName = "";
+      });
+      dialogOpen.addEventListener("click", function () {
+        // window.open dentro del propio clic para conservar el gesto del usuario.
+        if (pendingUrl) {
+          window.open(pendingUrl, "_blank", "noopener");
+          if (aiMsg) aiMsg.textContent = "Abriendo " + pendingName + ". Pegue el texto en el chat.";
+        }
+        dialog.close();
+      });
+      // Safari aún no admite closedby: cierre al pulsar fuera del cuadro.
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        dialog.addEventListener("click", function (e) {
+          if (e.target !== dialog) return;
+          var r = dialog.getBoundingClientRect();
+          var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          if (!inside) dialog.close();
+        });
+      }
+    }
 
     // ── ejemplos ───────────────────────────────────────
     var list = document.getElementById("examples-list");
