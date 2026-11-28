@@ -64,7 +64,7 @@ Los que se cargan solos:
 
 Las lentes de etapa y de ámbito están en `references/` de `analisis-normativo` y de `analisis-curricular`. Los directorios `experto-*` y `perfil-docente` que quedan al lado solo tienen un `LEEME.md`, para las rutas que ya citan las tareas. No son skills.
 
-La skill pública para asistentes de fuera está en [`skills/experto-normativa-educativa-canaria/SKILL.md`](skills/experto-normativa-educativa-canaria/SKILL.md), la ruta que reconoce `gh skill install`. El portal la sirve como `SKILL.md`. No es lo mismo que `experto-normativa-canaria`.
+La skill pública para asistentes de fuera está en [`skills/normativa-educativa-canaria/SKILL.md`](skills/normativa-educativa-canaria/SKILL.md), la ruta que reconoce `gh skill install`. El portal la sirve como `SKILL.md`. No es lo mismo que `experto-normativa-canaria`. El repositorio también se publica como plugin con `plugin.json` (Agent Plugins) y `.claude-plugin/` (plugin y marketplace de Claude Code). Al cambiar la versión de la skill, cambia también la de los dos `plugin.json`: el validador lo comprueba.
 
 Los skills de terceros se instalan con `gh skill install OWNER/REPO PATH --dir .agents/skills`. El origen está en [`.agents/upstream-skills.txt`](.agents/upstream-skills.txt). Se mantienen verbatim. [`.github/workflows/update-agent-skills.yml`](.github/workflows/update-agent-skills.yml) los actualiza cada lunes y abre un PR. No fusiona solo.
 

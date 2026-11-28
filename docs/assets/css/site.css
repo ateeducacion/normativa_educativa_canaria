@@ -404,7 +404,7 @@ h3 {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .terminal-bar.compact {
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   padding: 8px 8px 8px 14px;
 }
 .dots {
@@ -426,6 +426,10 @@ h3 {
   background: #f2b705;
 }
 .terminal-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--term-dim);
@@ -788,6 +792,19 @@ h3 {
 }
 .tab-panel li + li {
   margin-top: 6px;
+}
+.fallback > summary {
+  display: list-item;
+  padding: 11px 0;
+  color: var(--ink-2);
+  font-size: 15px;
+  cursor: pointer;
+}
+.fallback > summary:hover {
+  color: var(--ink);
+}
+.fallback[open] > summary {
+  margin-bottom: 8px;
 }
 /* Sin JavaScript se ven todos los métodos, uno detrás de otro. */
 .no-js .tabs {

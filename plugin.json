@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "normativa-educativa-canaria",
+  "version": "1.4.0",
+  "description": "Normativa educativa aplicable en Canarias: leyes, decretos, órdenes y currículos con fuente oficial y estado de vigencia.",
+  "author": {
+    "name": "Área de Tecnología Educativa",
+    "url": "https://github.com/ateeducacion"
+  },
+  "homepage": "https://ateeducacion.github.io/normativa_educativa_canaria/",
+  "repository": "https://github.com/ateeducacion/normativa_educativa_canaria",
+  "license": "CC0-1.0",
+  "keywords": ["normativa", "educación", "Canarias", "currículo", "BOC", "BOE"]
+}

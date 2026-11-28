@@ -601,6 +601,67 @@ def validar_textos_oficiales() -> dict:
     return {"tipo": "TEXTOS-OFICIALES", "ficheros": revisados, "errores": errores, "avisos": []}
 
 
+def validar_skill_publica() -> dict:
+    """Comprueba la skill pública de `skills/` y los manifiestos que la publican.
+
+    Aplica las reglas de la especificación de Agent Skills (agentskills.io):
+    `name` en minúsculas, cifras y guiones, de 1 a 64 caracteres, sin guion al
+    principio ni al final, sin `--` y igual al nombre de su carpeta;
+    `description` de 1 a 1024 caracteres; `compatibility` de hasta 500. Además
+    exige que `plugin.json` (Agent Plugins) y `.claude-plugin/` usen el mismo
+    nombre y la misma versión que la skill, para que el botón de VS Code y el
+    marketplace de Claude Code no apunten a un plugin inexistente.
+    """
+    errores = []
+    revisados = 0
+    patron = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+    skills = sorted(RAIZ.glob("skills/*/SKILL.md"))
+    versiones = set()
+    for fichero in skills:
+        rel = fichero.relative_to(RAIZ).as_posix()
+        revisados += 1
+        texto = fichero.read_text(encoding="utf-8")
+        fin = re.search(r"\n---\s*\n", texto)
+        if not texto.startswith("---\n") or not fin:
+            errores.append({"fichero": rel, "campo": "(frontmatter)", "mensaje": "sin frontmatter delimitado por ---"})
+            continue
+        meta = yaml.safe_load(texto[4:fin.start()]) or {}
+        nombre = str(meta.get("name", ""))
+        if not (1 <= len(nombre) <= 64 and patron.match(nombre)):
+            errores.append({"fichero": rel, "campo": "name", "mensaje": f"nombre no válido para Agent Skills: {nombre!r}"})
+        if nombre != fichero.parent.name:
+            errores.append({"fichero": rel, "campo": "name", "mensaje": f"no coincide con la carpeta {fichero.parent.name!r}"})
+        descripcion = str(meta.get("description", "")).strip()
+        if not 1 <= len(descripcion) <= 1024:
+            errores.append({"fichero": rel, "campo": "description", "mensaje": f"{len(descripcion)} caracteres; deben ser de 1 a 1024"})
+        if len(str(meta.get("compatibility", ""))) > 500:
+            errores.append({"fichero": rel, "campo": "compatibility", "mensaje": "más de 500 caracteres"})
+        version = (meta.get("metadata") or {}).get("version")
+        if version:
+            versiones.add((nombre, str(version)))
+
+    manifiestos = ["plugin.json", ".claude-plugin/plugin.json"]
+    for rel in manifiestos:
+        ruta = RAIZ / rel
+        if not ruta.exists():
+            errores.append({"fichero": rel, "campo": "(fichero)", "mensaje": "falta el manifiesto del plugin"})
+            continue
+        revisados += 1
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+        if (datos.get("name"), str(datos.get("version"))) not in versiones:
+            errores.append({"fichero": rel, "campo": "name/version",
+                            "mensaje": f"{datos.get('name')}@{datos.get('version')} no coincide con ninguna skill de skills/"})
+    mercado = RAIZ / ".claude-plugin/marketplace.json"
+    if mercado.exists():
+        revisados += 1
+        nombres = {n for n, _ in versiones}
+        for plugin in json.loads(mercado.read_text(encoding="utf-8")).get("plugins", []):
+            if plugin.get("name") not in nombres:
+                errores.append({"fichero": ".claude-plugin/marketplace.json", "campo": "plugins",
+                                "mensaje": f"plugin {plugin.get('name')!r} sin skill en skills/"})
+    return {"tipo": "SKILL-PUBLICA", "ficheros": revisados, "errores": errores, "avisos": []}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Valida el corpus contra schemas/ y 06_indices/.")
     parser.add_argument("--json", action="store_true", help="salida JSON para integración continua")
@@ -618,6 +679,7 @@ def main() -> int:
         informes.append(validar_frontmatter_curricular())
         informes.append(validar_resumenes())
         informes.append(validar_textos_oficiales())
+        informes.append(validar_skill_publica())
     total_errores = sum(len(i["errores"]) for i in informes)
     total_avisos = sum(len(i["avisos"]) for i in informes)
 

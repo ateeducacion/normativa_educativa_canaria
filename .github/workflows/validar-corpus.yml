@@ -27,6 +27,9 @@ on:
       - "docs/datos/akoma-ntoso/**"
       - "11_calidad/akoma_ntoso_pilotos.yaml"
       - "docs/index.html"
+      - "skills/**"
+      - "plugin.json"
+      - ".claude-plugin/**"
       - ".github/workflows/validar-corpus.yml"
   pull_request:
     paths:
@@ -53,6 +56,9 @@ on:
       - "docs/datos/akoma-ntoso/**"
       - "11_calidad/akoma_ntoso_pilotos.yaml"
       - "docs/index.html"
+      - "skills/**"
+      - "plugin.json"
+      - ".claude-plugin/**"
       - ".github/workflows/validar-corpus.yml"
   workflow_dispatch:
 

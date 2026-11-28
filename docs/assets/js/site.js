@@ -216,9 +216,16 @@
         });
         if (focus) tab.focus();
       }
+      // Cada pestaña tiene enlace propio: …/#tab-gemini abre la de Gemini.
+      function remember(tab) {
+        try {
+          history.replaceState(null, "", "#" + tab.id);
+        } catch (e) {}
+      }
       tabs.forEach(function (t, i) {
         t.addEventListener("click", function () {
           select(t, false);
+          remember(t);
         });
         t.addEventListener("keydown", function (e) {
           var next = null;
@@ -229,10 +236,19 @@
           if (next) {
             e.preventDefault();
             select(next, true);
+            remember(next);
           }
         });
       });
-      if (tabs.length) select(tabs[0], false);
+      var wanted = tabs.filter(function (t) {
+        return "#" + t.id === location.hash;
+      })[0];
+      if (wanted) {
+        select(wanted, false);
+        box.scrollIntoView({ block: "start" });
+      } else if (tabs.length) {
+        select(tabs[0], false);
+      }
     });
 
     // ── botones de copiar genéricos ─────────────────────

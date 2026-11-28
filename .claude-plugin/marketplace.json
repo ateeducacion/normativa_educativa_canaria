@@ -1,0 +1,15 @@
+{
+  "name": "ateeducacion",
+  "description": "Skills del Área de Tecnología Educativa de Canarias",
+  "owner": {
+    "name": "Área de Tecnología Educativa",
+    "url": "https://github.com/ateeducacion"
+  },
+  "plugins": [
+    {
+      "name": "normativa-educativa-canaria",
+      "source": "./",
+      "description": "Normativa educativa aplicable en Canarias, con fuente oficial y estado de vigencia."
+    }
+  ]
+}

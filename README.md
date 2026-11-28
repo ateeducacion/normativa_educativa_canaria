@@ -65,8 +65,21 @@ Repositorio IA-friendly para recopilar, analizar, resumir, indexar y relacionar 
 
 Vía rápida con un cliente compatible:
 
-1. Use la **Skill de Experto en Normativa Canaria** para obtener el mejor rendimiento.
+1. Instale la skill [`normativa-educativa-canaria`](skills/normativa-educativa-canaria/SKILL.md) para obtener el mejor rendimiento.
 2. O proporcione la URL de este repositorio directamente a su asistente.
+
+Instalación de la skill:
+
+| Dónde | Cómo |
+| --- | --- |
+| Claude.ai y Claude Desktop | Suba [`skill.zip`](https://ateeducacion.github.io/normativa_educativa_canaria/skill.zip) en Ajustes, apartado de skills. |
+| Gemini (web y Mac) | Importe [`SKILL.md`](https://ateeducacion.github.io/normativa_educativa_canaria/SKILL.md) desde el apartado de skills. |
+| VS Code con Copilot | [Instalar en VS Code](https://vscode.dev/redirect?url=vscode%3A%2F%2Fchat-plugin%2Finstall%3Fsource%3Dateeducacion%252Fnormativa_educativa_canaria%26plugin%3Dnormativa-educativa-canaria) |
+| Claude Code | `/plugin install normativa-educativa-canaria --marketplace ateeducacion/normativa_educativa_canaria` |
+| Codex | `npx skills add ateeducacion/normativa_educativa_canaria --skill normativa-educativa-canaria -g -a codex` |
+| Otros agentes | `gh skill install ateeducacion/normativa_educativa_canaria normativa-educativa-canaria --scope user` |
+
+El repositorio es también un plugin: `plugin.json` sigue [Agent Plugins](https://agent-plugins.org/) y `.claude-plugin/` contiene el manifiesto y el marketplace de Claude Code.
 
 Para más detalle sobre prompts y ejemplos de uso, consulte el [Portal del Corpus](https://ateeducacion.github.io/normativa_educativa_canaria/).
 

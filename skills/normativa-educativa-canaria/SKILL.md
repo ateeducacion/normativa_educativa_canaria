@@ -1,14 +1,15 @@
 ---
-name: experto-normativa-educativa-canaria
+name: normativa-educativa-canaria
 description: >
   Responde consultas sobre normativa educativa aplicable en Canarias: leyes,
   decretos, órdenes, currículos, evaluación, promoción, competencias y
   procedimientos de Infantil, Primaria, ESO, Bachillerato y FP.
+license: CC0-1.0
 compatibility: Requires web access to verify current BOC and BOE sources.
 metadata:
   author: ateeducacion
-  version: "1.3.1"
-  source: https://github.com/ateeducacion/normativa_educativa_canaria/blob/main/skills/experto-normativa-educativa-canaria/SKILL.md
+  version: "1.4.0"
+  source: https://github.com/ateeducacion/normativa_educativa_canaria/blob/main/skills/normativa-educativa-canaria/SKILL.md
 ---
 
 # Normativa educativa de Canarias
